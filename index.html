@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Narxoz University</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        padding-top: 50px;
+      }
+
+      /* HEADER */
+      .header {
+        position: fixed;
+        top: 0px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 80px;
+        background: #d6002b;
+        color: white;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+      }
+
+      /* HERO */
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px 80px;
+        animation: fade 1.5s;
+      }
+
+      .hero-text {
+        width: 50%;
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        background: #d6002b;
+        color: white;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .hero img {
+        width: 45%;
+        border-radius: 15px;
+      }
+
+      /* STUDY */
+      .section {
+        padding: 60px 160px 0px 180px;
+      }
+
+      .title {
+        font-size: 30px;
+        margin-bottom: 30px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .card {
+        background: #f3f3f3;
+        padding: 30px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgb(169, 169, 169);
+      }
+
+      .red {
+        background: #d6002b;
+        color: white;
+      }
+
+      /* ADVANTAGES */
+      .advantages {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .adv {
+        text-align: center;
+        padding: 20px;
+      }
+      .title {
+        margin-bottom: 20px;
+      }
+      .divka {
+        width: 100%;
+        padding: 0px 164px 0px 180px;
+      }
+      .wrap {
+        display: flex;
+        gap: 20px;
+      }
+
+      .big-card {
+        background: #111;
+        color: white;
+        padding: 20px;
+        width: 700px;
+        height: 200px;
+      }
+      .suzgiBtn:hover {
+        background-color: #c8002f;
+        color: white;
+      }
+      .suzgiBtn.active:hover {
+        background-color: white;
+        color: #c8002f;
+      }
+
+      .big-card span {
+        margin-right: 10px;
+        font-size: 12px;
+      }
+
+      .big-card h1 {
+        margin-top: 60px;
+      }
+
+      .small-card {
+        width: 500px;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .green {
+        background: white;
+      }
+
+      .red {
+        background: crimson;
+        color: white;
+      }
+
+      .info {
+        background: white;
+        margin-top: 40px;
+        margin-left: -20px;
+        padding: 20px;
+        width: 400px;
+      }
+
+      .mail {
+        color: crimson;
+      }
+
+      button {
+        background: crimson;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin-top: 15px;
+        cursor: pointer;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        border-bottom: 1px solid #ddd;
+      }
+      .top-bar {
+        padding-top: 50px;
+      }
+
+      .brand-zone {
+        color: #c4002f;
+        font-weight: bold;
+      }
+
+      .brand-main {
+        font-size: 26px;
+        display: block;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .link-row {
+        display: flex;
+        gap: 25px;
+      }
+      .nav-item {
+        font-size: 15px;
+        color: #222;
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        color: #c4002f;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: #f3f3f3;
+        padding: 6px 10px;
+        border-radius: 20px;
+      }
+
+      .search-box input {
+        border: none;
+        outline: none;
+        background: transparent;
+      }
+
+      .search-icon {
+        margin-left: 5px;
+        cursor: pointer;
+      }
+      #nav1.active {
+        display: none;
+      }
+      .nav1 {
+        position: absolute;
+        top: 170px;
+        left: 300px;
+        background-color: white;
+        border: solid 3px red;
+        width: 300px;
+        padding: 20px 10px 20px 10px;
+        border-radius: 20px;
+        color: black;
+        font-size: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      #nav2.active {
+        display: none;
+      }
+
+      .nav2 {
+        position: absolute;
+        top: 170px;
+        left: 350px;
+        background-color: white;
+        border: solid 3px red;
+        width: 300px;
+        padding: 20px 10px 20px 10px;
+        border-radius: 20px;
+        color: black;
+        font-size: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      #nav3.active {
+        display: none;
+      }
+
+      .nav3 {
+        position: absolute;
+        top: 170px;
+        left: 400px;
+        background-color: white;
+        border: solid 3px red;
+        width: 300px;
+        padding: 20px 10px 20px 10px;
+        border-radius: 20px;
+        color: black;
+        font-size: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      #nav4.active {
+        display: none;
+      }
+      .btn:hover {
+        background-color: white;
+        color: rgb(204, 2, 2);
+        border: solid 2px red;
+      }
+
+      .nav4 {
+        position: absolute;
+        top: 170px;
+        left: 500px;
+        background-color: white;
+        border: solid 3px red;
+        width: 300px;
+        padding: 20px 10px 20px 10px;
+        border-radius: 20px;
+        color: black;
+        font-size: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .footer {
+        background: #222;
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+      .zharqylNewsWrap {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .bastyAtaу {
+        font-size: 36px;
+        margin-bottom: 24px;
+      }
+      .suzgiPanel {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+      .suzgiBtn {
+        padding: 8px 18px;
+        border: 1.5px solid #c8002f;
+        border-radius: 999px;
+        color: #c8002f;
+        background: #fff;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .suzgiBtn.active {
+        background: #c8002f;
+        color: #fff;
+      }
+      .kartalarGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .zhanalyqKarta {
+        display: flex;
+        flex-direction: column;
+      }
+      .kartaSurret {
+        width: 100%;
+        height: 260px;
+        border-radius: 14px;
+        object-fit: cover;
+      }
+      .kartaAtaу {
+        font-size: 22px;
+        line-height: 1.25;
+        margin: 18px 0 10px;
+      }
+      .kartaKuni {
+        font-size: 14px;
+        color: #777;
+      }
+      @media (max-width: 900px) {
+      }
+      .kartalarGrid {
+        grid-template-columns: 1fr;
+      }
+      .menu12 {
+        display: none;
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        top: 60px;
+        left: 380px;
+      }
+
+      /* ANIMATION */
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 500px) {
+        .section,
+        .divka,
+        .header,
+        .hero {
+          padding-left: 20px !important;
+          padding-right: 20px !important;
+          width: 100%;
+        }
+
+        .header {
+          position: relative;
+          flex-direction: column;
+          padding: 15px;
+          gap: 15px;
+        }
+
+        .menu {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        .menu a {
+          display: none;
+        }
+
+        .top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 20px;
+          margin-top: 0;
+          gap: 15px;
+        }
+
+        .link-row {
+          display: none;
+        }
+
+        .search-box {
+          width: 100%;
+        }
+
+        .search-box input {
+          width: 100%;
+        }
+
+        .hero {
+          flex-direction: column;
+          padding-top: 20px;
+          text-align: center;
+        }
+
+        .hero-text {
+          width: 100%;
+        }
+
+        .hero img {
+          width: 100%;
+          margin-top: 20px;
+          height: auto;
+        }
+
+        .suzgiPanel {
+          gap: 8px;
+          justify-content: flex-start;
+        }
+
+        .suzgiBtn {
+          padding: 6px 12px;
+          font-size: 13px;
+        }
+
+        .wrap {
+          flex-direction: column;
+        }
+
+        .big-card,
+        .small-card {
+          width: 100% !important;
+          height: auto;
+          min-height: 150px;
+          padding: 20px;
+        }
+
+        .info {
+          width: 100% !important;
+          margin-left: 0;
+          margin-top: 20px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .advantages {
+          grid-template-columns: 1fr;
+        }
+
+        .nav1,
+        .nav2,
+        .nav3,
+        .nav4 {
+          left: 5% !important;
+          width: 90% !important;
+          top: 150px;
+        }
+        .menu12 {
+          display: flex;
+        }
+      }
+      #divka.active {
+        display: none;
+      }
+      .burger12 {
+        position: absolute;
+        top: 50px;
+        background-color: white;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        width: 350px;
+        height: 680px;
+        justify-content: space-between;
+      }
+      .burger12 p {
+        font-size: 20px;
+        color: black;
+        font-weight: 600;
+        padding-bottom: 10px;
+      }
+      .burger12 span {
+        color: rgb(247, 39, 74);
+        font-weight: 600;
+      }
+      .burger12 input {
+        background-color: whitesmoke;
+        padding: 10px;
+        border-radius: 50px;
+        border: solid 1px red;
+      }
+      .burger12 img {
+        width: 150px;
+        height: 150px;
+        border-radius: 20px;
+      }
+      .SPANS {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .top-burger {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      #image-pos.active {
+        display: none;
+      }
+      .image-pos {
+        position: absolute;
+        top: 0;
+        width: 50px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo">Narxoz University</div>
+      <div class="menu">
+        <a href="#">Home</a>
+        <a href="#">Study</a>
+        <a href="#">Admissions</a>
+        <a href="#">Contacts</a>
+      </div>
+    </div>
+    <header class="top-bar">
+      <div class="brand-zone">
+        <span class="brand-main">NARXOZ</span>
+        <span class="brand-sub">UNIVERSITETI</span>
+      </div>
+
+      <div class="link-row">
+        <span class="nav-item" id="button1">About us</span>
+        <span class="nav-item" id="button2">Admission</span>
+        <span class="nav-item" id="button3">Schools</span>
+        <span class="nav-item" id="button4">Student Services</span>
+        <span class="nav-item">Research</span>
+        <span class="nav-item">Alumni</span>
+        <span class="nav-item">Global</span>
+      </div>
+      <div class="search-box">
+        <input type="text" placeholder="Search" />
+        <span class="search-icon">🔍</span>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Study at Narxoz University</h1>
+        <p>
+          Narxoz University — Kazakhstan-дағы заманауи, бизнеске бағытталған
+          университет.
+        </p>
+        <a href="#" class="btn">Apply now</a>
+      </div>
+
+      <img src="image1.png" />
+    </div>
+    <div class="zharqylNewsWrap">
+      <div class="bastyAtaу">News</div>
+
+      <div class="suzgiPanel">
+        <div class="suzgiBtn active">All</div>
+        <div class="suzgiBtn">2019-2020</div>
+        <div class="suzgiBtn">2020-2021</div>
+        <div class="suzgiBtn">Fall semester 2019-2020</div>
+        <div class="suzgiBtn">Spring semester 2019-2020</div>
+        <div class="suzgiBtn">Fall semester 2020-2021</div>
+        <div class="suzgiBtn">Spring semester 2020-2021</div>
+        <div class="suzgiBtn">Library</div>
+        <div class="suzgiBtn">2022-2023</div>
+      </div>
+
+      <div class="kartalarGrid">
+        <div class="zhanalyqKarta">
+          <img
+            class="kartaSurret"
+            src="https://images.unsplash.com/photo-1519682577862-22b62b24e493"
+            alt=""
+          />
+          <div class="kartaAtaу">
+            Academic Seminar QazScience – for Scientists and Researchers
+          </div>
+          <div class="kartaKuni">27.03.2025</div>
+        </div>
+
+        <div class="zhanalyqKarta">
+          <img
+            class="kartaSurret"
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+            alt=""
+          />
+          <div class="kartaAtaу">
+            Narxoz Hosted Leaders of Social Organizations in Almaty as Part of
+            the World Social Work Day
+          </div>
+          <div class="kartaKuni">20.03.2025</div>
+        </div>
+
+        <div class="zhanalyqKarta">
+          <img
+            class="kartaSurret"
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+            alt=""
+          />
+          <div class="kartaAtaу">
+            A Gas Analyzer Appeared in the Narxoz Eco-Laboratory. Ecology
+            Students Conducted Initial Measurements
+          </div>
+          <div class="kartaKuni">18.03.2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divka">
+      <h2 class="title">Global partnership</h2>
+
+      <div class="wrap">
+        <div class="big-card">
+          <span>SUSTAINABLE</span>
+          <span>CREATIVE</span>
+          <span>OPEN</span>
+          <span>FREE</span>
+          <h1>NARXOZ GLOBAL</h1>
+        </div>
+
+        <div class="small-card green">
+          <h1>AV</h1>
+          <p>ALLVET</p>
+        </div>
+
+        <div class="small-card red">
+          <p>Erasmus+ Projects</p>
+        </div>
+      </div>
+
+      <div class="info">
+        <h3>President</h3>
+        <p>
+          The President's blog is the most effective and prompt form of
+          communication.
+        </p>
+        <p class="mail">E-mail: presidents_office@narxoz.kz</p>
+        <button>Ask a question</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="title">Study Programs</div>
+
+      <div class="cards">
+        <div class="card red">
+          <h2>Undergraduate</h2>
+          <p>Bachelor degree programs</p>
+        </div>
+
+        <div class="card">
+          <h2>Master</h2>
+          <p>Master degree programs</p>
+        </div>
+
+        <div class="card">
+          <h2>Doctoral</h2>
+          <p>PhD programs</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVANTAGES -->
+    <div class="section">
+      <div class="title">Why Narxoz?</div>
+
+      <div class="advantages">
+        <div class="adv">🎓 Quality education</div>
+        <div class="adv">🌍 International programs</div>
+        <div class="adv">💼 Career opportunities</div>
+        <div class="adv">🏫 Modern campus</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      © 2026 Narxoz University <br />
+      Almaty, Kazakhstan
+    </div>
+    <div class="burger12 active" id="divka">
+      <div class="top-burger">
+        <img src="image1.png" alt="" />
+        <input type="text" placeholder="Поиск по сайту" />
+        <div class="PS">
+          <p>ABOUT US</p>
+          <p>ADMISSION</p>
+          <p>STUDENT SERVICES</p>
+          <p>SCHOOLS</p>
+          <p>SCIENCE</p>
+          <p>ALUMNI</p>
+          <p>GLOBAL</p>
+          <p>CONTACTS</p>
+        </div>
+      </div>
+      <div class="SPANS"><span>Қазақша</span><span>Русский</span></div>
+    </div>
+    <nav class="nav1 active" id="nav1">
+      <span>About us</span><br />
+      <span>Official documents</span><br />
+      <span>Governance</span><br />
+      <span>Advisory committee</span><br />
+      <span>Academic Council</span><br />
+      <span>Submitting for the scientific title of Associate Professor</span
+      ><br />
+      <span>Ratings</span><br />
+      <span>University procurement</span>
+    </nav>
+
+    <nav class="nav2 active" id="nav2">
+      <span>Admission</span><br />
+      <span>Educational programs</span><br />
+      <span>Double degree programs</span><br />
+      <span>Grants and Scholarships</span><br />
+      <span>Tuition Fee</span><br />
+      <span>Accomodation Fee</span><br />
+      <span>Information for international students</span>
+    </nav>
+
+    <nav class="nav3 active" id="nav3">
+      <span>School of Economics and Management</span><br />
+      <span>School of Law and Public Policy</span><br />
+      <span>School of Digital Technologies</span><br />
+      <span>Graduate School of Business</span><br />
+      <span>School of Arts and Social Sciences</span>
+    </nav>
+
+    <nav class="nav4 active" id="nav4">
+      <span>Canvas.Narxoz</span><br />
+      <span>Academic calendar</span><br />
+      <span>Student Life</span><br />
+      <span>Academic Mobility</span><br />
+      <span>Student Service Center</span><br />
+      <span>Library</span><br />
+      <span>Narxoz Portal</span><br />
+      <span>Application for a Discount</span><br />
+      <span>Special Needs Students</span>
+    </nav>
+    <div id="menu" class="menu12">
+      <img src="image2.png" alt="" />
+      <img
+        src="image.png"
+        style="border-radius: 50px"
+        class="image-pos active"
+        id="image-pos"
+        alt=""
+      />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
